@@ -19,4 +19,15 @@ Home › **Gestures** lists every slot. Pinch a row to change what it does; gest
 
 Trade-off: with double pinch on, a single pinch waits about a quarter second before it presses. Turning double pinch off on the Gestures screen removes the wait.
 
-Starting set: wheel up = play/pause, right = next, left = previous, down = audio mode; flick left-right = +30 s, right-left = −15 s, up-down = show the time, down-up = back to the video.
+Starting set: wheel up = play/pause, right = next, left = previous, down = audio mode; flick left-right = +30 s, right-left = −15 s, up-down = mouse on/off, down-up = back to the video.
+
+## Band Mouse (`cursor.js`)
+
+A cursor you drive with the band, for clicking anywhere on the app's own screens.
+
+- Turn it on: the **Mouse** tile on Home, or flick up-then-down (any gesture slot can be set to "Mouse on/off").
+- **Swipe** = the cursor glides that way (starts slow, speeds up). Swipe the same way again = faster. Swipe the opposite way = stop. Swipe sideways while gliding = go diagonal.
+- **Pinch** while gliding = stop (it snaps onto a nearby button). **Pinch** while stopped = click what's under it (yellow box).
+- Glide into an edge = scroll that way. **Double pinch** = mouse off.
+
+Limits: it can't click inside the YouTube video box or another website's frame (browser security), and a single click waits about a quarter second to tell it apart from a double pinch.

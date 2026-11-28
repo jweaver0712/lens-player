@@ -177,6 +177,7 @@ const LP_BUILD = "2026-11-28c";
 </script>
 <script src="config.js"></script>
 <script src="band.js"></script>
+<script src="cursor.js"></script>
 <script>
 /* ================= Saved lists (from the setup page link) ================= */
 const DEFAULT_LISTS = [ { n: "Test video (sorry in advance)", t: "v", id: "dQw4w9WgXcQ" } ];
@@ -216,6 +217,10 @@ function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.
   g.append(el("span", null, "🤏"), el("span", null, "Gestures"), el("span", "kind", "shortcuts"));
   g.addEventListener("click", () => go("gestures"));
   box.appendChild(g);
+  const m = el("button", "tile");
+  m.append(el("span", null, "🖱"), el("span", null, "Mouse"), el("span", "kind", "swipe to move"));
+  m.addEventListener("click", () => BandCursor.enable());
+  box.appendChild(m);
 })();
 
 /* ================= Screens + Back ================= */
@@ -706,6 +711,7 @@ function seekBy(s) {
   try { const t = player.getCurrentTime(); player.seekTo(Math.max(0, Math.min(t + s, player.getDuration() - 1)), true); toast(s > 0 ? "+" + s + " seconds" : "−" + (-s) + " seconds"); }
   catch (e) { toast("Still loading…"); }
 }
+BandCursor.start({ say: t => toast(t, 1800) });
 BandShortcuts.start({
   key: "lp.band",
   say: t => toast(t, 1800),
@@ -722,11 +728,12 @@ BandShortcuts.start({
     myyt:   { name: "My YouTube",         run: () => { if (!backTo("feed")) openMyYouTube(); } },
     resume: { name: "Back to the video",  run: () => { if (!current) return toast("Nothing is playing yet."); if (!screenIs("play")) { go("play"); try { player.playVideo(); } catch (e) {} } } },
     time:   { name: "Show the time",      run: () => toast(new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }), 2500) },
-    gest:   { name: "Gestures screen",    run: () => go("gestures") }
+    gest:   { name: "Gestures screen",    run: () => go("gestures") },
+    mouse:  { name: "Mouse on/off",       run: () => BandCursor.toggle() }
   },
   defaults: {
     "w-up": "pp", "w-right": "next", "w-left": "prev", "w-down": "audio",
-    "f-lr": "fwd30", "f-rl": "back15", "f-ud": "time", "f-du": "resume"
+    "f-lr": "fwd30", "f-rl": "back15", "f-ud": "mouse", "f-du": "resume"
   }
 });
 
