@@ -19,7 +19,7 @@ Home › **Gestures** lists every slot. Pinch a row to change what it does; gest
 
 Trade-off: with double pinch on, a single pinch waits about a quarter second before it presses. Turning double pinch off on the Gestures screen removes the wait.
 
-Starting set: wheel up = play/pause, right = next, left = previous, down = audio mode; flick left-right = +30 s, right-left = −15 s, up-down = show the time, down-up = back to the video.
+Starting set: wheel up = play/pause, right = next, left = previous, down = audio mode; flick left-right = +30 s, right-left = −15 s, up-down = mouse on/off, down-up = back to the video.
 
 ## Band Mouse (`cursor.js`)
 
