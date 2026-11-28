@@ -99,6 +99,7 @@
 
   function onKey(e) {
     if (!e.isTrusted || e.altKey || e.ctrlKey || e.metaKey) return;     // our own replays pass straight through
+    if (window.BandCursor && window.BandCursor.on) return;              // mouse mode (cursor.js) owns the keys
     const k = e.key;
 
     if (wheel) {                                                         // the wheel owns every key while open
